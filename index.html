@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIYIM. — Zamonaviy kiyim-kechak do'koni</title>
+<meta name="description" content="Zamonaviy kiyim-kechak, poyabzal va aksessuarlar. O'zbekiston bo'ylab yetkazib berish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- ========================================================
+     SOZLAMA: Google Apps Script "Web app" havolasini shu yerga qo'ying.
+     Telegram TOKEN va ADMIN ID bu faylga YOZILMAYDI —
+     ular Apps Script ichida (Script Properties) yashirin saqlanadi.
+     ======================================================== -->
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbyJ0qqwNOu0sJCW9koMWkpOaCS6mUbeC3RVPH0AbN_uU4yZwC0BNiAehxqX-Cxaie2YAg/exec"; // masalan: https://script.google.com/macros/s/AKfy.../exec
+
+  // Rasm yuklanmasa: zaxira rasmni, u ham bo'lmasa chiroyli zaxira fonni ko'rsatadi
+  function imgErr(img) {
+    const list = (img.dataset.alt || "").split(",").filter(Boolean);
+    if (list.length) { img.dataset.alt = list.slice(1).join(","); img.src = list[0]; return; }
+    img.onerror = null;
+    const t = (img.alt || "KIYIM.").replace(/[<>&"]/g, "");
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE5DC"/><stop offset="1" stop-color="#D9CBBE"/></linearGradient></defs>
+        <rect width="600" height="800" fill="url(#g)"/>
+        <text x="300" y="390" text-anchor="middle" font-family="Inter,Arial" font-size="56" font-weight="800" fill="#3A1F1C" opacity=".18">KIYIM.</text>
+        <text x="300" y="450" text-anchor="middle" font-family="Inter,Arial" font-size="26" fill="#3A1F1C" opacity=".55">${t}</text>
+      </svg>`);
+  }
+</script>
+</head>
+<body class="bg-cream text-ink font-sans">
+
+<!-- ================= HEADER ================= -->
+<header id="hdr" class="hdr fixed top-0 inset-x-0 z-30">
+  <div class="announce bg-[#2A1513] text-cream/90 text-[12px] tracking-wide">
+    <div class="marquee fast py-2.5 whitespace-nowrap">
+      <span class="px-8">🚚 O'zbekiston bo'ylab yetkazib berish</span><span class="px-8">✦ 500 000 so'mdan yuqori xaridlarga bepul</span><span class="px-8">✦ 14 kun ichida qaytarish</span><span class="px-8">✦ Naqd, Click va Payme</span>
+      <span class="px-8">🚚 O'zbekiston bo'ylab yetkazib berish</span><span class="px-8">✦ 500 000 so'mdan yuqori xaridlarga bepul</span><span class="px-8">✦ 14 kun ichida qaytarish</span><span class="px-8">✦ Naqd, Click va Payme</span>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+    <div class="flex items-center gap-6">
+      <button id="menuBtn" class="lg:hidden w-10 h-10 -ml-2 flex items-center justify-center rounded-full" aria-label="Menyu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="navCats" class="hidden lg:flex items-center gap-6 text-[14px]"></nav>
+    </div>
+    <a href="#top" class="text-[26px] font-extrabold tracking-[-0.04em]">KIYIM<span class="opacity-50">.</span></a>
+    <div class="flex items-center justify-end gap-1 sm:gap-2">
+      <label class="search hidden md:flex items-center gap-2 rounded-full px-4 h-10 w-52 xl:w-60 transition">
+        <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchDesktop" type="text" placeholder="Qidirish..." class="bg-transparent outline-none text-sm w-full">
+      </label>
+      <button id="searchToggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full" aria-label="Qidirish">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button id="savedBtn" class="relative w-10 h-10 flex items-center justify-center rounded-full" aria-label="Saqlanganlar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <span id="savedBadge" class="hbadge hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-semibold items-center justify-center">0</span>
+      </button>
+      <button id="cartOpen" class="relative h-10 pl-2 pr-1 sm:pr-2 flex items-center gap-2 rounded-full text-[14px]" aria-label="Savatcha">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="hidden sm:inline">Savatcha</span>
+        <span id="cartBadge" class="hbadge min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-semibold flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+  <div id="searchMobileWrap" class="hidden md:hidden px-4 pb-3">
+    <label class="search flex items-center gap-2 rounded-full px-4 h-11">
+      <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchMobile" type="text" placeholder="Mahsulot qidirish..." class="bg-transparent outline-none text-sm w-full">
+    </label>
+  </div>
+  <div id="menuPanel" class="menu-panel lg:hidden max-h-0 opacity-0 overflow-hidden">
+    <nav id="mobileCats" class="px-4 pb-5 pt-1 flex flex-col text-[17px] font-medium"></nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="top" class="relative bg-brown text-cream overflow-hidden pt-32 md:pt-36">
+  <div id="bigWord" class="outline-text absolute inset-x-0 top-24 md:top-28 text-center font-extrabold tracking-[-0.06em] leading-none select-none pointer-events-none whitespace-nowrap text-[30vw] lg:text-[330px] will-change-transform">KIYIM</div>
+  <div class="absolute -left-40 top-40 w-[420px] h-[420px] rounded-full bg-rose/10 blur-3xl"></div>
+  <div class="absolute -right-32 bottom-10 w-[380px] h-[380px] rounded-full bg-[#8A4B42]/30 blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_420px_1fr] gap-10 lg:gap-8 items-end">
+    <!-- Chap -->
+    <div class="pb-6 lg:pb-28">
+      <button data-cat="all" class="up d1 inline-flex items-center gap-2 bg-rose text-brown rounded-full p-1.5 pr-4 mb-8 hover:scale-[1.03] transition">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=200&q=80" alt="Shahar to'plami" onerror="imgErr(this)" class="w-12 h-12 rounded-full object-cover">
+        <span class="text-[13px] font-semibold">Shahar to'plami</span>
+      </button>
+      <h1 class="up d2 text-[52px] sm:text-[64px] lg:text-[64px] font-medium leading-[0.95] tracking-[-0.05em]">
+        <span id="heroCount">14</span> ta model.<br><span class="text-rose">O'z uslubing.</span>
+      </h1>
+      <p class="up d3 mt-6 text-cream/75 text-[15px] max-w-[260px]">Har kunga mo'ljallangan yangi kolleksiya — 2026</p>
+      <div class="up d4 hidden lg:flex items-center gap-3 mt-10">
+        <div class="flex -space-x-3">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=120&q=80" alt="" onerror="imgErr(this)" class="w-10 h-10 rounded-full object-cover border-2 border-brown">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=120&q=80" alt="" onerror="imgErr(this)" class="w-10 h-10 rounded-full object-cover border-2 border-brown">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=120&q=80" alt="" onerror="imgErr(this)" class="w-10 h-10 rounded-full object-cover border-2 border-brown">
+        </div>
+        <p class="text-[13px] text-cream/70 leading-tight">Erkaklar, ayollar<br>va aksessuarlar</p>
+      </div>
+    </div>
+
+    <!-- O'rta: rasm -->
+    <div class="relative mx-auto w-full max-w-[420px]">
+      <div class="arch zoom-in relative h-[440px] sm:h-[540px] lg:h-[600px] overflow-hidden bg-[#4A2A26]">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=900&q=80"
+             data-alt="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80"
+             alt="Yangi kolleksiya" onerror="imgErr(this)" class="w-full h-full object-cover object-top will-change-transform">
+        <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brown/70 to-transparent"></div>
+      </div>
+      <!-- Aylanuvchi belgi -->
+      <div class="absolute -right-4 sm:-right-10 top-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-cream text-brown flex items-center justify-center shadow-xl up d5">
+        <svg viewBox="0 0 100 100" class="spin-slow absolute inset-0 w-full h-full">
+          <defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+          <text font-size="9" font-weight="700" letter-spacing="2.1" fill="#3A1F1C"><textPath href="#circ" textLength="228">YANGI KOLLEKSIYA • 2026 • KIYIM. • </textPath></text>
+        </svg>
+        <span class="text-2xl">✦</span>
+      </div>
+    </div>
+
+    <!-- O'ng -->
+    <div class="pb-10 lg:pb-28 lg:pl-6">
+      <p class="up d2 text-[12px] tracking-[0.22em] uppercase text-cream/70 mb-4">Oddiydan biroz boshqacha</p>
+      <h2 class="up d3 text-[34px] sm:text-[40px] font-medium leading-[1.02] tracking-[-0.04em]">Yaxshi kiyim.<br>O'zing bo'lishga joy.</h2>
+      <p class="up d4 mt-5 text-cream/75 text-[15px] max-w-sm">Erkin bichim, kuchli siluet va o'z uslubingiz uchun yetarli joy.</p>
+      <div class="up d5 mt-8 flex flex-wrap items-center gap-5">
+        <a href="#catalog" class="btn-shine inline-flex items-center gap-2 bg-rose text-brown h-12 px-7 rounded-full text-[14px] font-semibold hover:bg-white transition">
+          Kolleksiyani ko'rish
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#collections" class="text-[14px] underline underline-offset-4 hover:text-rose transition">Kolleksiyalar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kolleksiya kartalari (hero ustiga chiqib turadi) -->
+<section class="relative" style="background:linear-gradient(#3A1F1C 50%, #F6F1EB 50%)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-3 gap-3 sm:gap-4">
+    <button data-cat="men" class="reveal group relative text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500">
+      <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=300&q=80" alt="Erkaklar" onerror="imgErr(this)" class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover">
+      <div class="pt-2 pr-8">
+        <p class="text-[20px] font-semibold leading-tight tracking-[-0.03em]">Erkaklar<br>kolleksiyasi</p>
+        <p class="text-[13px] text-ink/60 mt-2 leading-snug">Har qanday holatga mos qatlamlar.</p>
+      </div>
+      <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-brown text-cream flex items-center justify-center group-hover:rotate-90 transition duration-500">+</span>
+    </button>
+    <button data-cat="women" class="reveal group relative text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500" style="transition-delay:.08s">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80" alt="Ayollar" onerror="imgErr(this)" class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover">
+      <div class="pt-2 pr-8">
+        <p class="text-[20px] font-semibold leading-tight tracking-[-0.03em]">Ayollar<br>kolleksiyasi</p>
+        <p class="text-[13px] text-ink/60 mt-2 leading-snug">Har kunga yangi, nafis shakllar.</p>
+      </div>
+      <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-brown text-cream flex items-center justify-center group-hover:rotate-90 transition duration-500">+</span>
+    </button>
+    <button data-cat="accessories" class="reveal group relative text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500" style="transition-delay:.16s">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=300&q=80" alt="Aksessuarlar" onerror="imgErr(this)" class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover">
+      <div class="pt-2 pr-8">
+        <p class="text-[20px] font-semibold leading-tight tracking-[-0.03em]">Aksessuarlar<br>to'plami</p>
+        <p class="text-[13px] text-ink/60 mt-2 leading-snug">Obrazni yakunlaydigan mayda detallar.</p>
+      </div>
+      <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-brown text-cream flex items-center justify-center group-hover:rotate-90 transition duration-500">+</span>
+    </button>
+  </div>
+</section>
+
+<!-- Yuguruvchi yozuv -->
+<section class="marquee-wrap bg-cream py-10 overflow-hidden">
+  <div class="marquee slow whitespace-nowrap text-[44px] sm:text-[64px] font-medium tracking-[-0.04em] text-brown/90">
+    <span class="px-6">Yangi kolleksiya 2026</span><span class="px-6 text-rose">✦</span><span class="px-6 outline-dark">Erkin bichim</span><span class="px-6 text-rose">✦</span><span class="px-6">Sifatli mato</span><span class="px-6 text-rose">✦</span><span class="px-6">Tez yetkazish</span><span class="px-6 text-rose">✦</span>
+    <span class="px-6">Yangi kolleksiya 2026</span><span class="px-6 text-rose">✦</span><span class="px-6 outline-dark">Erkin bichim</span><span class="px-6 text-rose">✦</span><span class="px-6">Sifatli mato</span><span class="px-6 text-rose">✦</span><span class="px-6">Tez yetkazish</span><span class="px-6 text-rose">✦</span>
+  </div>
+</section>
+
+<!-- ================= KATALOG ================= -->
+<section id="catalog" class="bg-cream scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 reveal">
+      <div>
+        <p class="text-[12px] tracking-[0.22em] uppercase text-ink/60 mb-3">Siz sevadigan kiyimlar</p>
+        <h2 class="text-[40px] sm:text-[56px] font-medium tracking-[-0.05em] leading-none">Har kunga yangi uslub.</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-sm text-ink/60">Saralash:</span>
+        <select id="sortSelect" class="h-11 px-4 rounded-full border border-line bg-white text-sm outline-none focus:border-brown cursor-pointer">
+          <option value="default">Tavsiya etilgan</option>
+          <option value="asc">Arzonidan qimmatiga</option>
+          <option value="desc">Qimmatidan arzoniga</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="catChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"></div>
+    <p id="resultInfo" class="text-sm text-ink/60 mb-5"></p>
+
+    <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+    <div id="emptyState" class="hidden text-center py-20">
+      <p class="text-xl font-semibold">Hech narsa topilmadi</p>
+      <p class="text-ink/60 text-sm mt-1">Boshqa so'z bilan qidirib ko'ring yoki boshqa bo'limni tanlang</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDITORIAL BANNER ================= -->
+<section class="bg-cream pb-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal relative rounded-[32px] overflow-hidden bg-[#D8D5D1] grid md:grid-cols-2 min-h-[460px]">
+      <div class="relative z-10 p-8 sm:p-12 lg:p-16 flex flex-col justify-center">
+        <p class="text-[12px] tracking-[0.22em] uppercase text-ink/60 mb-5">Ritmni o'zgartiring</p>
+        <h2 class="text-[44px] sm:text-[60px] font-medium tracking-[-0.05em] leading-[0.95]">Kamroq odatiy.<br>Ko'proq imkoniyat.</h2>
+        <p class="mt-6 text-ink/70 max-w-sm">Yangi shakllar, tanish qulaylik. Sizga erkinlik beradigan kiyimlar.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button data-cat="women" class="btn-shine h-12 px-7 rounded-full bg-brown text-cream text-sm font-semibold hover:bg-ink transition">Ayollar kolleksiyasi</button>
+          <button data-cat="men" class="h-12 px-7 rounded-full border border-ink/30 text-sm font-semibold hover:bg-white transition">Erkaklar kolleksiyasi</button>
+        </div>
+      </div>
+      <div class="relative h-[380px] md:h-auto overflow-hidden">
+        <img id="editImg" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=80"
+             data-alt="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1100&q=80"
+             alt="Ayollar kolleksiyasi" onerror="imgErr(this)" class="absolute inset-0 w-full h-[115%] object-cover object-top will-change-transform">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KOLLEKSIYALAR ================= -->
+<section id="collections" class="bg-sand py-20 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <p class="text-[12px] tracking-[0.22em] uppercase text-ink/60 mb-3">Kolleksiyalar</p>
+        <h2 class="text-[40px] sm:text-[56px] font-medium tracking-[-0.05em] leading-none">O'zingizga mosini toping.</h2>
+      </div>
+    </div>
+    <div id="tiles" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+  </div>
+</section>
+
+<!-- ================= AFZALLIKLAR ================= -->
+<section class="bg-cream py-16 border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="reveal flex items-start gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-sand flex items-center justify-center text-xl">🚚</span><div><p class="font-semibold">Tez yetkazish</p><p class="text-sm text-ink/60 mt-1">Butun O'zbekiston bo'ylab 1–3 kunda</p></div></div>
+    <div class="reveal flex items-start gap-4" style="transition-delay:.08s"><span class="w-12 h-12 shrink-0 rounded-2xl bg-sand flex items-center justify-center text-xl">↩︎</span><div><p class="font-semibold">Oson qaytarish</p><p class="text-sm text-ink/60 mt-1">14 kun ichida almashtirish</p></div></div>
+    <div class="reveal flex items-start gap-4" style="transition-delay:.16s"><span class="w-12 h-12 shrink-0 rounded-2xl bg-sand flex items-center justify-center text-xl">💳</span><div><p class="font-semibold">Qulay to'lov</p><p class="text-sm text-ink/60 mt-1">Naqd, Click yoki Payme</p></div></div>
+    <div class="reveal flex items-start gap-4" style="transition-delay:.24s"><span class="w-12 h-12 shrink-0 rounded-2xl bg-sand flex items-center justify-center text-xl">✓</span><div><p class="font-semibold">Sifat kafolati</p><p class="text-sm text-ink/60 mt-1">Tekshirilgan, sifatli matolar</p></div></div>
+  </div>
+</section>
+
+<!-- ================= LOOKBOOK ================= -->
+<section class="bg-cream py-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-10 reveal">
+    <p class="text-[12px] tracking-[0.22em] uppercase text-ink/60 mb-3">Lookbook</p>
+    <h2 class="text-[40px] sm:text-[56px] font-medium tracking-[-0.05em] leading-none">Uslub uchun ilhom.</h2>
+  </div>
+  <div class="marquee-wrap">
+    <div id="lookbook" class="marquee slow gap-4"></div>
+  </div>
+</section>
+
+<!-- ================= TELEGRAM CTA ================= -->
+<section class="bg-cream pb-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal relative overflow-hidden rounded-[32px] bg-brown text-cream p-8 sm:p-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-rose/20 blur-2xl"></div>
+      <div class="relative">
+        <p class="text-[12px] tracking-[0.22em] uppercase text-cream/60 mb-4">Yangiliklardan xabardor bo'ling</p>
+        <h2 class="text-[34px] sm:text-[46px] font-medium tracking-[-0.04em] leading-[1.02]">Yangi kolleksiyalarni<br>birinchilardan bo'lib ko'ring.</h2>
+      </div>
+      <a href="https://t.me/kiyimdokoni2_bot" target="_blank" rel="noopener" class="btn-shine relative inline-flex items-center justify-center gap-2 h-14 px-8 rounded-full bg-rose text-brown font-semibold hover:bg-white transition shrink-0">
+        Telegram botga o'tish
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-[#2A1513] text-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-8">
+    <div class="grid md:grid-cols-4 gap-10 text-sm">
+      <div class="md:col-span-2">
+        <p class="text-[30px] font-extrabold tracking-[-0.04em]">KIYIM<span class="opacity-50">.</span></p>
+        <p class="text-cream/60 mt-3 max-w-xs">Zamonaviy kiyim-kechak do'koni. Sifat, qulaylik va o'z uslubingiz.</p>
+      </div>
+      <div>
+        <p class="font-semibold mb-4">Bo'limlar</p>
+        <ul class="space-y-2.5 text-cream/60" id="footerCats"></ul>
+      </div>
+      <div>
+        <p class="font-semibold mb-4">Bog'lanish</p>
+        <ul class="space-y-2.5 text-cream/60">
+          <li><a href="https://t.me/kiyimdokoni2_bot" target="_blank" rel="noopener" class="hover:text-cream">Telegram: @kiyimdokoni2_bot</a></li>
+          <li>Ish vaqti: 09:00 – 21:00</li>
+          <li>O'zbekiston bo'ylab yetkazib berish</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 text-[22vw] lg:text-[240px] font-extrabold tracking-[-0.06em] leading-[0.8] text-center outline-text select-none">KIYIM.</div>
+    <div class="mt-8 pt-6 border-t border-cream/10 text-xs text-cream/40 flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2026 KIYIM. Barcha huquqlar himoyalangan.</span>
+      <a href="#top" class="hover:text-cream">Yuqoriga ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Umumiy fon -->
+<div id="overlay" class="overlay fixed inset-0 bg-[#1A0D0B]/50 z-40 opacity-0 pointer-events-none"></div>
+
+<!-- ================= QUICK VIEW (Velora uslubi) ================= -->
+<div id="qv" class="fixed inset-0 z-50 flex items-end md:items-center justify-center md:p-6 pointer-events-none">
+  <div id="qvBox" class="modal-box relative bg-white w-full md:max-w-5xl rounded-t-[28px] md:rounded-[28px] max-h-[94vh] overflow-y-auto translate-y-10 opacity-0">
+    <button id="qvClose" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm hover:rotate-90 transition duration-300" aria-label="Yopish">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="grid md:grid-cols-2">
+      <div class="p-3 md:p-6 flex flex-col-reverse sm:flex-row gap-3">
+        <div id="qvThumbs" class="flex sm:flex-col gap-2.5 sm:w-20 shrink-0"></div>
+        <div class="relative flex-1 aspect-[4/5] bg-sand rounded-2xl overflow-hidden">
+          <img id="qvImg" src="" alt="" onerror="imgErr(this)" class="w-full h-full object-cover transition-opacity duration-300">
+        </div>
+      </div>
+      <div class="px-5 pb-6 md:p-8 md:pl-3 flex flex-col">
+        <div class="flex items-center gap-2">
+          <span id="qvBadge" class="hidden text-[11px] font-semibold bg-sand px-2.5 py-1 rounded-md"></span>
+          <span id="qvCat" class="text-[12px] tracking-[0.18em] uppercase text-ink/50"></span>
+        </div>
+        <h3 id="qvName" class="text-[30px] md:text-[34px] font-semibold tracking-[-0.04em] leading-[1.05] mt-3 pr-10"></h3>
+        <div class="flex items-center gap-3 mt-4">
+          <p id="qvPrice" class="text-[26px] font-bold tracking-[-0.02em]"></p>
+          <p id="qvOld" class="text-ink/40 line-through"></p>
+          <span id="qvDisc" class="hidden text-[11px] font-bold bg-ink text-white px-2 py-1 rounded-md"></span>
+        </div>
+        <p id="qvShort" class="text-ink/70 text-[15px] leading-relaxed mt-3"></p>
+
+        <div class="h-px bg-line my-5"></div>
+
+        <p class="text-sm">Rang: <span id="qvColorName" class="font-semibold"></span></p>
+        <div id="qvColors" class="flex gap-3 mt-2.5"></div>
+
+        <div class="flex items-center justify-between mt-5">
+          <p class="text-sm">O'lcham: <span id="qvSizeName" class="font-semibold"></span></p>
+          <button data-tab="size" class="text-[13px] underline underline-offset-4 text-ink/70">O'lchamlar jadvali</button>
+        </div>
+        <div id="qvSizes" class="flex flex-wrap gap-2 mt-2.5"></div>
+
+        <div class="flex items-center gap-2 mt-6">
+          <div class="flex items-center border border-line rounded-xl h-14">
+            <button id="qvMinus" class="w-11 h-full text-lg">−</button>
+            <span id="qvQty" class="w-7 text-center font-semibold">1</span>
+            <button id="qvPlus" class="w-11 h-full text-lg">+</button>
+          </div>
+          <button id="qvAdd" class="btn-shine flex-1 h-14 rounded-xl bg-ink text-white font-semibold flex items-center justify-center gap-2 hover:bg-brown transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+            Savatchaga qo'shish
+          </button>
+          <button id="qvFav" class="w-14 h-14 rounded-xl border border-line flex items-center justify-center hover:border-ink transition" aria-label="Saqlash">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mt-5 text-[11px] text-ink/60">
+          <div class="flex items-center gap-2"><span class="text-base">🚚</span><span><b class="text-ink font-semibold block">Tez yetkazish</b>1–3 kunda</span></div>
+          <div class="flex items-center gap-2"><span class="text-base">↩︎</span><span><b class="text-ink font-semibold block">Oson qaytarish</b>14 kun ichida</span></div>
+          <div class="flex items-center gap-2"><span class="text-base">🔒</span><span><b class="text-ink font-semibold block">Xavfsiz to'lov</b>Click, Payme</span></div>
+        </div>
+
+        <div class="mt-7">
+          <div class="flex gap-5 border-b border-line text-[14px] overflow-x-auto no-scrollbar" id="qvTabs">
+            <button data-tab="desc" class="pb-3 -mb-px border-b-2 whitespace-nowrap">Batafsil</button>
+            <button data-tab="material" class="pb-3 -mb-px border-b-2 whitespace-nowrap">Material</button>
+            <button data-tab="size" class="pb-3 -mb-px border-b-2 whitespace-nowrap">O'lcham</button>
+            <button data-tab="ship" class="pb-3 -mb-px border-b-2 whitespace-nowrap">Yetkazish</button>
+          </div>
+          <div id="qvTabBody" class="pt-4 text-[14px] text-ink/70 leading-relaxed min-h-[90px]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SAVATCHA ================= -->
+<aside id="drawer" class="drawer fixed top-0 right-0 h-full w-full sm:w-[440px] bg-white z-50 translate-x-full flex flex-col">
+  <div class="flex items-center justify-between px-6 h-16 border-b border-line shrink-0">
+    <div class="flex items-center gap-3">
+      <button id="backToCart" class="hidden w-9 h-9 -ml-2 rounded-full hover:bg-sand items-center justify-center" aria-label="Orqaga">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h3 id="drawerTitle" class="text-lg font-semibold">Savatcha</h3>
+    </div>
+    <button id="cartClose" class="w-9 h-9 rounded-full hover:bg-sand flex items-center justify-center" aria-label="Yopish">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div id="freeShip" class="px-6 py-3 bg-cream text-[13px] shrink-0">
+    <p id="freeShipText"></p>
+    <div class="h-1.5 bg-sand rounded-full mt-2 overflow-hidden"><div id="freeShipBar" class="h-full bg-brown rounded-full transition-all duration-700" style="width:0%"></div></div>
+  </div>
+
+  <div id="stepCart" class="flex-1 flex flex-col min-h-0">
+    <div id="cartList" class="flex-1 overflow-y-auto px-6 divide-y divide-line"></div>
+    <div id="cartEmpty" class="hidden flex-1 flex-col items-center justify-center text-center px-6">
+      <div class="w-20 h-20 rounded-full bg-sand flex items-center justify-center text-3xl mb-5">🛍</div>
+      <p class="font-semibold text-lg">Savatchangiz bo'sh</p>
+      <p class="text-sm text-ink/60 mt-1">Katalogdan o'zingizga yoqqan kiyimni tanlang</p>
+      <button id="goShop" class="mt-6 h-12 px-7 rounded-full bg-brown text-cream text-sm font-semibold">Xarid qilish</button>
+    </div>
+    <div id="cartFooter" class="border-t border-line p-6 shrink-0">
+      <div class="flex justify-between text-sm text-ink/60"><span>Mahsulotlar</span><span id="cartCount">0 dona</span></div>
+      <div class="flex justify-between items-baseline mt-2"><span class="font-semibold">Jami</span><span id="cartTotal" class="text-2xl font-bold tracking-[-0.02em]">0 so'm</span></div>
+      <button id="toCheckout" class="btn-shine mt-5 w-full h-14 rounded-xl bg-ink text-white font-semibold hover:bg-brown transition">Buyurtmani rasmiylashtirish</button>
+    </div>
+  </div>
+
+  <form id="stepForm" class="hidden flex-1 flex-col min-h-0" novalidate>
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <div>
+        <label class="text-sm font-medium" for="fName">Ismingiz <span class="text-red-500">*</span></label>
+        <input id="fName" type="text" autocomplete="name" placeholder="Masalan: Aziza" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-line outline-none focus:border-ink transition">
+        <p class="err hidden text-xs text-red-500 mt-1">Ismingizni kiriting</p>
+      </div>
+      <div>
+        <label class="text-sm font-medium" for="fPhone">Telefon raqam <span class="text-red-500">*</span></label>
+        <input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="+998 (90) 123-45-67" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-line outline-none focus:border-ink transition">
+        <p class="err hidden text-xs text-red-500 mt-1">Telefon raqamni to'liq kiriting</p>
+      </div>
+      <div>
+        <label class="text-sm font-medium" for="fAddress">Manzil (viloyat, tuman, ko'cha) <span class="text-red-500">*</span></label>
+        <input id="fAddress" type="text" autocomplete="street-address" placeholder="Farg'ona viloyati, Marg'ilon sh., ..." class="mt-1.5 w-full h-12 px-4 rounded-xl border border-line outline-none focus:border-ink transition">
+        <p class="err hidden text-xs text-red-500 mt-1">Manzilni kiriting</p>
+      </div>
+      <div>
+        <p class="text-sm font-medium mb-1.5">To'lov turi</p>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="cursor-pointer"><input type="radio" name="pay" value="Naqd" class="peer sr-only" checked><span class="block text-center h-12 leading-[48px] rounded-xl border border-line text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white transition">Naqd</span></label>
+          <label class="cursor-pointer"><input type="radio" name="pay" value="Click" class="peer sr-only"><span class="block text-center h-12 leading-[48px] rounded-xl border border-line text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white transition">Click</span></label>
+          <label class="cursor-pointer"><input type="radio" name="pay" value="Payme" class="peer sr-only"><span class="block text-center h-12 leading-[48px] rounded-xl border border-line text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white transition">Payme</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="text-sm font-medium" for="fNote">Qo'shimcha izoh</label>
+        <textarea id="fNote" rows="3" placeholder="Masalan: soat 18:00 dan keyin qo'ng'iroq qiling" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-line outline-none focus:border-ink resize-none transition"></textarea>
+      </div>
+      <div id="formError" class="hidden text-sm text-red-600 bg-red-50 rounded-xl p-3"></div>
+    </div>
+    <div class="border-t border-line p-6 shrink-0">
+      <div class="flex justify-between items-baseline"><span class="font-semibold">To'lov uchun</span><span id="formTotal" class="text-2xl font-bold tracking-[-0.02em]">0 so'm</span></div>
+      <button id="submitBtn" type="submit" class="btn-shine mt-5 w-full h-14 rounded-xl bg-ink text-white font-semibold hover:bg-brown transition flex items-center justify-center gap-2">
+        <span id="submitText">Buyurtma berish</span>
+      </button>
+    </div>
+  </form>
+</aside>
+
+<!-- Muvaffaqiyat oynasi -->
+<div id="success" class="fixed inset-0 z-[60] flex items-center justify-center p-6 pointer-events-none">
+  <div id="successBox" class="modal-box bg-white rounded-[28px] max-w-sm w-full p-8 text-center opacity-0 translate-y-10">
+    <div class="w-20 h-20 mx-auto rounded-full bg-brown text-cream flex items-center justify-center">
+      <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3 class="text-[28px] font-semibold tracking-[-0.03em] mt-5">Rahmat!</h3>
+    <p class="text-ink/70 mt-2">Buyurtmangiz qabul qilindi<span id="orderNo"></span>. Tez orada operatorimiz siz bilan bog'lanadi.</p>
+    <button id="successClose" class="mt-7 w-full h-12 rounded-full bg-brown text-cream text-sm font-semibold">Xaridni davom ettirish</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-ink text-white text-sm px-5 py-3 rounded-full shadow-lg opacity-0 translate-y-3 pointer-events-none transition duration-300"></div>
+
+<script>
+/* =========================================================
+   MAHSULOTLAR BAZASI
+   Yangi mahsulot qo'shish uchun shu ro'yxatga yangi obyekt qo'shing.
+   category: men | women | shoes | accessories
+   images: 1-3 ta rasm havolasi (ikkinchisi kartochkada ustiga borganda ko'rinadi)
+   ========================================================= */
+const U = (id, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const PRODUCTS = [
+  { id: 1, name: "Oversize futbolka", category: "men", price: 189000, oldPrice: 239000, badge: "Yangi",
+    images: [U("1521572163474-6864f9cf17ab"), U("1503342217505-b0a15ec3261c")],
+    sizes: ["S", "M", "L", "XL"], colors: [{ name: "Oq", hex: "#F1EEE9" }, { name: "Qora", hex: "#1A1414" }, { name: "Kulrang", hex: "#9CA3AF" }],
+    desc: "Qalin va yumshoq matodan erkin bichimli futbolka. Har kuni kiyish uchun qulay.", material: "100% paxta, 220 g/m². 30°C da yuvish tavsiya etiladi." },
+  { id: 2, name: "Issiq hudi", category: "men", price: 349000, badge: "Top",
+    images: [U("1556821840-3a63f95609a7"), U("1620799140408-edc6dcb6d633")],
+    sizes: ["S", "M", "L", "XL", "XXL"], colors: [{ name: "Grafit", hex: "#3F3F46" }, { name: "Bej", hex: "#D6C7B0" }, { name: "Qora", hex: "#1A1414" }],
+    desc: "Ichi yumshoq flisli, kapyushonli hudi. Sovuq kunlar uchun ideal tanlov.", material: "80% paxta, 20% poliester. Ichki qismi flis." },
+  { id: 3, name: "Denim kurtka", category: "men", price: 459000,
+    images: [U("1591047139829-d91aecb6caea")],
+    sizes: ["M", "L", "XL"], colors: [{ name: "Ko'k", hex: "#4B6584" }, { name: "Qora", hex: "#1F2937" }],
+    desc: "Klassik denim kurtka. Mustahkam mato, istalgan kiyim bilan mos keladi.", material: "100% paxta denim, 12 oz." },
+  { id: 4, name: "Charm kurtka", category: "men", price: 899000, badge: "Premium",
+    images: [U("1551028719-00167b16eac5")],
+    sizes: ["M", "L", "XL"], colors: [{ name: "Qora", hex: "#1A1414" }, { name: "Jigarrang", hex: "#5B3A29" }],
+    desc: "Zamonaviy bichimdagi charm kurtka. Kuz va bahor uchun kuchli tanlov.", material: "Ekologik charm, ichki qismi viskoza astar." },
+  { id: 5, name: "Klassik jinsi shim", category: "men", price: 279000,
+    images: [U("1542272604-787c3835535d")],
+    sizes: ["S", "M", "L", "XL"], colors: [{ name: "Ko'k", hex: "#3B5B85" }, { name: "Qora", hex: "#1A1414" }],
+    desc: "To'g'ri bichimli jinsi shim. Elastik mato, kun bo'yi qulay.", material: "98% paxta, 2% elastan." },
+  { id: 6, name: "Yozgi ko'ylak", category: "women", price: 329000, oldPrice: 399000,
+    images: [U("1595777457583-95e059d581b8")],
+    sizes: ["S", "M", "L"], colors: [{ name: "Qizil", hex: "#9F1D20" }, { name: "Qora", hex: "#1A1414" }],
+    desc: "Yengil va nafis ko'ylak. Bayram va kundalik kiyish uchun birdek mos.", material: "100% viskoza, yengil va havo o'tkazuvchan." },
+  { id: 7, name: "Ayollar paltosi", category: "women", price: 789000, badge: "Yangi",
+    images: [U("1539008835657-9e8e9680c956"), U("1485968579580-b6d095142e6e")],
+    sizes: ["S", "M", "L", "XL"], colors: [{ name: "Bej", hex: "#CDB79E" }, { name: "Kulrang", hex: "#6B7280" }],
+    desc: "Jun aralash matodan uzun palto. Issiq, yengil va zamonaviy ko'rinish.", material: "60% jun, 40% poliester." },
+  { id: 8, name: "Basic futbolka", category: "women", price: 149000,
+    images: [U("1576566588028-4147f3842f27"), U("1618354691373-d851c5c3a990")],
+    sizes: ["S", "M", "L"], colors: [{ name: "Oq", hex: "#F1EEE9" }, { name: "Qora", hex: "#1A1414" }],
+    desc: "Har bir garderobda bo'lishi kerak bo'lgan oddiy, sifatli futbolka.", material: "95% paxta, 5% elastan." },
+  { id: 9, name: "Oq krossovka", category: "shoes", price: 549000, badge: "Top",
+    images: [U("1549298916-b41d501d3772"), U("1460353581641-37baddab0fa2")],
+    sizes: ["39", "40", "41", "42", "43", "44"], colors: [{ name: "Oq", hex: "#F1EEE9" }],
+    desc: "Yengil va qulay krossovka. Yumshoq taglik, kun bo'yi yurish uchun.", material: "Ustki qismi tabiiy charm, taglik — yengil EVA." },
+  { id: 10, name: "Sport krossovka", category: "shoes", price: 619000, oldPrice: 720000,
+    images: [U("1542291026-7eec264c27ff"), U("1606107557195-0e29a4b5b4aa")],
+    sizes: ["40", "41", "42", "43", "44"], colors: [{ name: "Qizil", hex: "#C0392B" }, { name: "Oq", hex: "#F1EEE9" }],
+    desc: "Yugurish va mashg'ulot uchun yengil sport krossovka.", material: "To'qima setka, amortizatsiyali taglik." },
+  { id: 11, name: "Ayollar tuflisi", category: "shoes", price: 429000,
+    images: [U("1543163521-1bf539c55dd2")],
+    sizes: ["36", "37", "38", "39", "40"], colors: [{ name: "Pushti", hex: "#E7C6CC" }, { name: "Qora", hex: "#1A1414" }],
+    desc: "Nafis va qulay tufli. Bayram va ish uchun mos.", material: "Zamsh, yumshoq ichki taglik." },
+  { id: 12, name: "Charm sumka", category: "accessories", price: 459000, badge: "Yangi",
+    images: [U("1584917865442-de89df76afd3"), U("1548036328-c9fa89d128fa")],
+    sizes: ["Standart"], colors: [{ name: "Qora", hex: "#1A1414" }, { name: "Bej", hex: "#CDB79E" }],
+    desc: "Kundalik kiyim uchun ixcham charm sumka. Ichida bir nechta bo'lim bor.", material: "Ekologik charm, metall furnitura." },
+  { id: 13, name: "Shahar ryukzagi", category: "accessories", price: 259000,
+    images: [U("1553062407-98eeb64c6a62")],
+    sizes: ["Standart"], colors: [{ name: "Qora", hex: "#1A1414" }, { name: "Kulrang", hex: "#6B7280" }],
+    desc: "Noutbuk uchun alohida bo'limli, suv o'tkazmaydigan ryukzak.", material: "Suv o'tkazmaydigan poliester, 20 litr." },
+  { id: 14, name: "Klassik soat", category: "accessories", price: 689000, oldPrice: 790000,
+    images: [U("1523275335684-37898b6baf30")],
+    sizes: ["Standart"], colors: [{ name: "Oq", hex: "#F1EEE9" }, { name: "Qora", hex: "#1A1414" }],
+    desc: "Minimalist dizayndagi qo'l soati. Har qanday uslubni to'ldiradi.", material: "Zanglamaydigan po'lat korpus, charm tasma." }
+];
+
+const CATEGORIES = [
+  { key: "all", label: "Barchasi" },
+  { key: "men", label: "Erkaklar" },
+  { key: "women", label: "Ayollar" },
+  { key: "shoes", label: "Poyabzallar" },
+  { key: "accessories", label: "Aksessuarlar" }
+];
+
+/* Kolleksiyalar bo'limidagi plitkalar */
+const TILES = [
+  { title: "Erkaklar", sub: "Klassika va erkinlik", cat: "men", img: U("1507679799987-c73779587ccf", 800), alt: U("1552374196-1ab2a1c593e8", 800) },
+  { title: "Ayollar", sub: "Qish — bahor 2026", cat: "women", img: U("1485968579580-b6d095142e6e", 800), alt: U("1515886657613-9f3515b0c78f", 800) },
+  { title: "Poyabzallar", sub: "Har qadamda qulaylik", cat: "shoes", img: U("1460353581641-37baddab0fa2", 800), alt: U("1549298916-b41d501d3772", 800) },
+  { title: "Aksessuarlar", sub: "Obrazni yakunlang", cat: "accessories", img: U("1548036328-c9fa89d128fa", 800), alt: U("1523275335684-37898b6baf30", 800) }
+];
+
+const LOOKS = [
+  "1509631179647-0177331693ae", "1483985988355-763728e1935b", "1469334031218-e382a71b716b",
+  "1434389677669-e08b4cac3105", "1525507119028-ed4c629a60a3", "1441986300917-64674bd600d8",
+  "1515886657613-9f3515b0c78f", "1529139574466-a303027c1d8b"
+];
+
+/* ================= Yordamchilar ================= */
+const $ = (id) => document.getElementById(id);
+const money = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+const catLabel = (k) => (CATEGORIES.find(c => c.key === k) || {}).label || "";
+const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const FREE_SHIP = 500000;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("opacity-0", "translate-y-3");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add("opacity-0", "translate-y-3"), 2200);
+}
+function bump(el) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+
+/* ================= Holat ================= */
+const state = { cat: "all", sort: "default", q: "" };
+const pick = {};
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let cart = load("kiyim_cart", []).filter(i => PRODUCTS.some(p => p.id === i.id));
+let favs = load("kiyim_favs", []).filter(id => PRODUCTS.some(p => p.id === id));
+const saveCart = () => store("kiyim_cart", cart);
+const saveFavs = () => store("kiyim_favs", favs);
+
+/* ================= Scroll animatsiyalari ================= */
+const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }) : null;
+function observe(root) {
+  root.querySelectorAll(".reveal:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+}
+
+/* ================= Kategoriyalar ================= */
+function renderCats() {
+  const list = favs.length ? [...CATEGORIES, { key: "saved", label: `♥ Saqlanganlar (${favs.length})` }] : CATEGORIES;
+  if (!favs.length && state.cat === "saved") state.cat = "all";
+  $("catChips").innerHTML = list.map(c => `
+    <button data-cat="${c.key}" data-nos="1" class="shrink-0 h-11 px-5 rounded-full text-sm border transition duration-300 ${state.cat === c.key ? "bg-brown text-cream border-brown" : "bg-white border-line hover:border-brown"}">${c.label}</button>`).join("");
+  $("navCats").innerHTML = CATEGORIES.slice(1).map(c => `
+    <button data-cat="${c.key}" class="relative py-1 hover:opacity-70 transition after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-current after:transition-all ${state.cat === c.key ? "after:w-full" : "after:w-0 hover:after:w-full"}">${c.label}</button>`).join("");
+  $("mobileCats").innerHTML = CATEGORIES.map(c => `
+    <button data-cat="${c.key}" class="text-left py-3 border-b border-ink/10 flex justify-between items-center">${c.label}<span class="opacity-50">→</span></button>`).join("");
+  $("footerCats").innerHTML = CATEGORIES.slice(1).map(c => `<li><button data-cat="${c.key}" class="hover:text-cream transition">${c.label}</button></li>`).join("");
+}
+
+function setCat(key, scroll) {
+  state.cat = key;
+  renderCats();
+  renderGrid(true);
+  closeMenu();
+  if (scroll) $("catalog").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+/* ================= Katalog ================= */
+function visibleProducts() {
+  let list = state.cat === "saved" ? PRODUCTS.filter(p => favs.includes(p.id))
+    : PRODUCTS.filter(p => state.cat === "all" || p.category === state.cat);
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    list = list.filter(p => (p.name + " " + catLabel(p.category) + " " + p.colors.map(c => c.name).join(" ")).toLowerCase().includes(q));
+  }
+  if (state.sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
+  if (state.sort === "desc") list = [...list].sort((a, b) => b.price - a.price);
+  return list;
+}
+
+function getPick(p) {
+  if (!pick[p.id]) pick[p.id] = { color: p.colors[0].name, size: p.sizes.length === 1 ? p.sizes[0] : null };
+  return pick[p.id];
+}
+
+const heartSvg = (on) => `<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="${on ? "#3A1F1C" : "none"}" stroke="#3A1F1C" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>`;
+
+function card(p, i, animate) {
+  const s = getPick(p);
+  const fav = favs.includes(p.id);
+  return `
+  <article class="reveal ${animate ? "" : "in"} group bg-white rounded-[22px] p-2 border border-line hover:shadow-[0_24px_50px_-28px_rgba(58,31,28,.45)] transition-shadow duration-500" style="transition-delay:${animate ? (i % 4) * 70 : 0}ms">
+    <div class="card-img relative aspect-[3/4] rounded-[16px] overflow-hidden bg-sand cursor-pointer" data-open="${p.id}">
+      <img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy" onerror="imgErr(this)" class="absolute inset-0 w-full h-full object-cover">
+      ${p.images[1] ? `<img src="${p.images[1]}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()" class="img2 absolute inset-0 w-full h-full object-cover">` : ""}
+      ${p.badge ? `<span class="absolute top-3 left-3 bg-white/95 text-[11px] font-semibold px-2.5 py-1 rounded-full">${esc(p.badge)}</span>` : ""}
+      ${p.oldPrice ? `<span class="absolute ${p.badge ? "top-10" : "top-3"} left-3 bg-brown text-cream text-[11px] font-semibold px-2.5 py-1 rounded-full">-${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ""}
+      <button data-fav="${p.id}" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 flex items-center justify-center hover:scale-110 transition" aria-label="Saqlash">${heartSvg(fav)}</button>
+      <button data-quick="${p.id}" class="qa hidden md:block absolute bottom-3 left-3 right-3 h-10 rounded-full bg-white/95 backdrop-blur text-[13px] font-medium hover:bg-brown hover:text-cream transition">Tezkor qo'shish</button>
+    </div>
+    <div class="px-1.5 sm:px-2 pt-3 pb-1.5">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="text-[14px] font-medium leading-snug cursor-pointer hover:underline underline-offset-2" data-open="${p.id}">${esc(p.name)}</h3>
+        <div class="text-right shrink-0">
+          <p class="text-[14px] font-semibold whitespace-nowrap">${money(p.price)}</p>
+          ${p.oldPrice ? `<p class="text-[11px] text-ink/40 line-through whitespace-nowrap">${money(p.oldPrice)}</p>` : ""}
+        </div>
+      </div>
+      <p class="text-[12px] text-ink/50 mt-0.5">${esc(s.color)}</p>
+      <div class="flex gap-1.5 mt-2.5">
+        ${p.colors.map(c => `<button data-color="${p.id}|${esc(c.name)}" title="${esc(c.name)}" aria-label="${esc(c.name)}"
+            class="w-5 h-5 rounded-full border transition ${s.color === c.name ? "ring-2 ring-offset-2 ring-brown border-transparent" : "border-ink/20 hover:scale-110"}" style="background:${c.hex}"></button>`).join("")}
+      </div>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        ${p.sizes.map(z => `<button data-size="${p.id}|${esc(z)}"
+            class="min-w-[34px] h-8 px-2 rounded-lg text-[12px] border transition ${s.size === z ? "bg-brown text-cream border-brown" : "border-line hover:border-brown"}">${esc(z)}</button>`).join("")}
+      </div>
+      <button data-add="${p.id}" class="mt-3 w-full h-10 rounded-full bg-cream border border-line text-[13px] font-medium hover:bg-brown hover:text-cream hover:border-brown transition">Savatchaga qo'shish</button>
+    </div>
+  </article>`;
+}
+
+function renderGrid(animate) {
+  const list = visibleProducts();
+  $("grid").innerHTML = list.map((p, i) => card(p, i, animate)).join("");
+  $("emptyState").classList.toggle("hidden", list.length > 0);
+  $("resultInfo").textContent = list.length ? `${list.length} ta mahsulot` : "";
+  if (animate) observe($("grid"));
+}
+
+function renderTiles() {
+  $("tiles").innerHTML = TILES.map((t, i) => {
+    const n = PRODUCTS.filter(p => p.category === t.cat).length;
+    return `
+    <button data-cat="${t.cat}" class="tile reveal group relative text-left rounded-[24px] overflow-hidden aspect-[3/4]" style="transition-delay:${i * 80}ms">
+      <img src="${t.img}" data-alt="${t.alt}" alt="${esc(t.title)}" loading="lazy" onerror="imgErr(this)" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#1A0D0B]/80 via-[#1A0D0B]/10 to-transparent"></div>
+      <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-[11px] font-semibold px-3 py-1 rounded-full">${n} ta mahsulot</span>
+      <div class="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 text-cream">
+        <p class="text-[24px] sm:text-[30px] font-medium tracking-[-0.04em] leading-none">${esc(t.title)}</p>
+        <p class="text-[13px] text-cream/75 mt-2 flex items-center gap-2">${esc(t.sub)} <span class="arrow">→</span></p>
+      </div>
+    </button>`;
+  }).join("");
+}
+
+function renderLookbook() {
+  const items = [...LOOKS, ...LOOKS].map((id, i) => `
+    <div class="shrink-0 w-[200px] sm:w-[260px] ${i % 2 ? "h-[300px] sm:h-[360px] mt-10" : "h-[260px] sm:h-[320px]"} rounded-[22px] overflow-hidden bg-sand">
+      <img src="${U(id, 600)}" alt="Lookbook" loading="lazy" onerror="imgErr(this)" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+    </div>`).join("");
+  $("lookbook").innerHTML = items;
+  $("lookbook").classList.add("items-start");
+}
+
+/* ================= Saqlanganlar ================= */
+function toggleFav(id) {
+  if (favs.includes(id)) { favs = favs.filter(x => x !== id); toast("Saqlanganlardan olib tashlandi"); }
+  else { favs.push(id); toast("Saqlanganlarga qo'shildi ♥"); }
+  saveFavs();
+  renderFavBadge();
+  renderCats();
+  if (state.cat === "saved" || !favs.length) renderGrid(false); else renderGrid(false);
+}
+function renderFavBadge() {
+  const b = $("savedBadge");
+  b.textContent = favs.length;
+  b.classList.toggle("hidden", !favs.length);
+  b.classList.toggle("flex", !!favs.length);
+  if (favs.length) bump(b);
+}
+
+/* ================= Savatcha ================= */
+function addToCart(id, color, size, qty = 1) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!size) { toast("Iltimos, o'lchamni tanlang"); return false; }
+  const key = `${id}|${color}|${size}`;
+  const ex = cart.find(i => i.key === key);
+  if (ex) ex.qty = Math.min(ex.qty + qty, 99);
+  else cart.push({ key, id, color, size, qty });
+  saveCart();
+  renderCart();
+  bump($("cartBadge"));
+  toast(`${p.name} savatchaga qo'shildi`);
+  return true;
+}
+const cartTotal = () => cart.reduce((s, i) => s + PRODUCTS.find(p => p.id === i.id).price * i.qty, 0);
+
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cartTotal();
+  $("cartBadge").textContent = count;
+
+  const empty = cart.length === 0;
+  $("cartEmpty").classList.toggle("hidden", !empty);
+  $("cartEmpty").classList.toggle("flex", empty);
+  $("cartList").classList.toggle("hidden", empty);
+  $("cartFooter").classList.toggle("hidden", empty);
+  $("freeShip").classList.toggle("hidden", empty);
+
+  const left = FREE_SHIP - total;
+  $("freeShipText").innerHTML = left > 0
+    ? `Bepul yetkazish uchun yana <b>${money(left)}</b> xarid qiling`
+    : `🎉 Tabriklaymiz! Sizga <b>bepul yetkazib berish</b>`;
+  $("freeShipBar").style.width = Math.min(100, total / FREE_SHIP * 100) + "%";
+
+  $("cartList").innerHTML = cart.map(i => {
+    const p = PRODUCTS.find(x => x.id === i.id);
+    return `
+    <div class="py-5 flex gap-4">
+      <img src="${p.images[0]}" alt="${esc(p.name)}" onerror="imgErr(this)" class="w-20 h-24 object-cover rounded-xl bg-sand shrink-0">
+      <div class="flex-1 min-w-0">
+        <div class="flex justify-between gap-2">
+          <p class="text-sm font-medium truncate">${esc(p.name)}</p>
+          <button data-del="${esc(i.key)}" class="text-ink/40 hover:text-ink transition" aria-label="O'chirish">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-ink/50 mt-1">O'lcham: ${esc(i.size)} · Rang: ${esc(i.color)}</p>
+        <div class="flex items-center justify-between mt-3">
+          <div class="flex items-center border border-line rounded-full h-9">
+            <button data-dec="${esc(i.key)}" class="w-9 h-full">−</button>
+            <span class="w-6 text-center text-sm font-semibold">${i.qty}</span>
+            <button data-inc="${esc(i.key)}" class="w-9 h-full">+</button>
+          </div>
+          <p class="text-sm font-semibold">${money(p.price * i.qty)}</p>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("cartCount").textContent = `${count} dona`;
+  $("cartTotal").textContent = money(total);
+  $("formTotal").textContent = money(total);
+  if (empty) showStep("cart");
+}
+
+function changeQty(key, d) {
+  const i = cart.find(x => x.key === key);
+  if (!i) return;
+  i.qty = Math.min(99, i.qty + d);
+  if (i.qty < 1) cart = cart.filter(x => x.key !== key);
+  saveCart(); renderCart();
+}
+
+/* ================= Oynalar ================= */
+let openLayer = null;
+function showOverlay(on) {
+  $("overlay").classList.toggle("opacity-0", !on);
+  $("overlay").classList.toggle("pointer-events-none", !on);
+  document.body.style.overflow = on ? "hidden" : "";
+}
+function openCart() {
+  closeQV(true); closeMenu();
+  $("drawer").classList.remove("translate-x-full");
+  showOverlay(true); openLayer = "cart";
+}
+function closeCart() {
+  $("drawer").classList.add("translate-x-full");
+  showOverlay(false); openLayer = null;
+}
+function showStep(step) {
+  const form = step === "form";
+  $("stepCart").classList.toggle("hidden", form);
+  $("stepCart").classList.toggle("flex", !form);
+  $("stepForm").classList.toggle("hidden", !form);
+  $("stepForm").classList.toggle("flex", form);
+  $("backToCart").classList.toggle("hidden", !form);
+  $("backToCart").classList.toggle("flex", form);
+  $("drawerTitle").textContent = form ? "Rasmiylashtirish" : "Savatcha";
+}
+
+/* Mobil menyu */
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  $("menuPanel").classList.toggle("max-h-0", !menuOpen);
+  $("menuPanel").classList.toggle("opacity-0", !menuOpen);
+  $("menuPanel").classList.toggle("max-h-[420px]", menuOpen);
+  updateHeader();
+}
+function closeMenu() { if (menuOpen) toggleMenu(); }
+
+/* Quick view */
+let qv = null;
+function openQV(id) {
+  closeMenu();
+  const p = PRODUCTS.find(x => x.id === id);
+  const s = getPick(p);
+  qv = { id, color: s.color, size: s.size, qty: 1, img: 0, tab: "desc" };
+  $("qvCat").textContent = catLabel(p.category);
+  $("qvName").textContent = p.name;
+  $("qvPrice").textContent = money(p.price);
+  $("qvOld").textContent = p.oldPrice ? money(p.oldPrice) : "";
+  $("qvDisc").textContent = p.oldPrice ? `-${Math.round((1 - p.price / p.oldPrice) * 100)}%` : "";
+  $("qvDisc").classList.toggle("hidden", !p.oldPrice);
+  $("qvBadge").textContent = p.badge || "";
+  $("qvBadge").classList.toggle("hidden", !p.badge);
+  $("qvShort").textContent = p.desc;
+  renderQV();
+  $("qvBox").scrollTop = 0;
+  $("qv").classList.remove("pointer-events-none");
+  $("qvBox").classList.remove("opacity-0", "translate-y-10");
+  showOverlay(true); openLayer = "qv";
+}
+function renderQV() {
+  const p = PRODUCTS.find(x => x.id === qv.id);
+  const img = $("qvImg");
+  img.alt = p.name;
+  if (img.dataset.src !== p.images[qv.img]) {
+    img.style.opacity = 0;
+    setTimeout(() => { img.onerror = () => imgErr(img); img.src = p.images[qv.img]; img.dataset.src = p.images[qv.img]; img.style.opacity = 1; }, 120);
+  }
+  $("qvThumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) => `
+    <button data-qvimg="${i}" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden bg-sand border-2 transition ${qv.img === i ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"}">
+      <img src="${src}" alt="" onerror="imgErr(this)" class="w-full h-full object-cover">
+    </button>`).join("") : "";
+  $("qvColorName").textContent = qv.color;
+  $("qvSizeName").textContent = qv.size || "tanlanmagan";
+  $("qvQty").textContent = qv.qty;
+  $("qvColors").innerHTML = p.colors.map(c => `
+    <button data-qvcolor="${esc(c.name)}" title="${esc(c.name)}" class="w-10 h-10 rounded-full border transition ${qv.color === c.name ? "ring-2 ring-offset-2 ring-ink border-transparent" : "border-ink/20 hover:scale-110"}" style="background:${c.hex}"></button>`).join("");
+  $("qvSizes").innerHTML = p.sizes.map(z => `
+    <button data-qvsize="${esc(z)}" class="min-w-[56px] h-11 px-3 rounded-xl text-sm border transition ${qv.size === z ? "bg-ink text-white border-ink" : "border-line hover:border-ink"}">${esc(z)}</button>`).join("");
+  $("qvFav").innerHTML = heartSvg(favs.includes(p.id)).replace('w-[18px] h-[18px]', 'w-5 h-5');
+  document.querySelectorAll("#qvTabs [data-tab]").forEach(b => {
+    const on = b.dataset.tab === qv.tab;
+    b.classList.toggle("border-ink", on); b.classList.toggle("font-semibold", on);
+    b.classList.toggle("border-transparent", !on); b.classList.toggle("text-ink/50", !on);
+  });
+  const body = {
+    desc: `${esc(p.desc)}<ul class="mt-3 space-y-1.5"><li>✓ Zamonaviy bichim</li><li>✓ Kundalik kiyish uchun qulay</li><li>✓ Sifat nazoratidan o'tgan</li></ul>`,
+    material: esc(p.material || "Sifatli mato."),
+    size: `Mavjud o'lchamlar: <b class="text-ink">${p.sizes.map(esc).join(", ")}</b>.<br>Agar ikki o'lcham orasida bo'lsangiz, kattarog'ini tanlang. Aniq o'lcham bo'yicha operatorimiz yordam beradi.`,
+    ship: `O'zbekiston bo'ylab 1–3 kun ichida yetkazib beramiz. ${money(FREE_SHIP)}dan yuqori xaridlarga yetkazish bepul.<br>Mahsulot to'g'ri kelmasa, 14 kun ichida almashtirish mumkin.`
+  };
+  $("qvTabBody").innerHTML = body[qv.tab];
+}
+function closeQV(keepOverlay) {
+  $("qv").classList.add("pointer-events-none");
+  $("qvBox").classList.add("opacity-0", "translate-y-10");
+  if (!keepOverlay && openLayer === "qv") { showOverlay(false); openLayer = null; }
+}
+
+/* ================= Telefon maskasi ================= */
+function formatPhone(v) {
+  let d = v.replace(/\D/g, "");
+  if (d.startsWith("998")) d = d.slice(3);
+  d = d.slice(0, 9);
+  let out = "+998";
+  if (d.length > 0) out += " (" + d.slice(0, 2);
+  if (d.length >= 2) out += ")";
+  if (d.length > 2) out += " " + d.slice(2, 5);
+  if (d.length > 5) out += "-" + d.slice(5, 7);
+  if (d.length > 7) out += "-" + d.slice(7, 9);
+  return out;
+}
+
+/* ================= Buyurtma yuborish ================= */
+function setErr(input, on) {
+  input.classList.toggle("border-red-400", on);
+  input.parentElement.querySelector(".err")?.classList.toggle("hidden", !on);
+}
+async function submitOrder(e) {
+  e.preventDefault();
+  const name = $("fName").value.trim();
+  const address = $("fAddress").value.trim();
+  const phoneOk = $("fPhone").value.replace(/\D/g, "").length === 12;
+  setErr($("fName"), !name);
+  setErr($("fPhone"), !phoneOk);
+  setErr($("fAddress"), !address);
+  $("formError").classList.add("hidden");
+  if (!name || !phoneOk || !address) return;
+  if (!cart.length) { toast("Savatcha bo'sh"); return; }
+
+  if (!API_URL || API_URL.includes("YOUR_")) {
+    showFormError("Sayt hali to'liq sozlanmagan (API_URL kiritilmagan). Iltimos, do'kon bilan Telegram orqali bog'laning.");
+    return;
+  }
+
+  const order = {
+    name,
+    phone: $("fPhone").value,
+    address,
+    payment: document.querySelector('input[name="pay"]:checked').value,
+    note: $("fNote").value.trim(),
+    items: cart.map(i => {
+      const p = PRODUCTS.find(x => x.id === i.id);
+      return { id: p.id, name: p.name, size: i.size, color: i.color, qty: i.qty, price: p.price };
+    }),
+    total: cartTotal()
+  };
+
+  setLoading(true);
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(order)
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "server");
+    cart = []; saveCart(); renderCart();
+    $("stepForm").reset();
+    $("orderNo").textContent = data.orderId ? ` (№${data.orderId})` : "";
+    closeCart();
+    showSuccess(true);
+  } catch (err) {
+    console.error(err);
+    showFormError("Buyurtmani yuborib bo'lmadi. Internet aloqasini tekshirib, qaytadan urinib ko'ring.");
+  } finally {
+    setLoading(false);
+  }
+}
+function showFormError(msg) { $("formError").textContent = msg; $("formError").classList.remove("hidden"); }
+function setLoading(on) {
+  $("submitBtn").disabled = on;
+  $("submitBtn").classList.toggle("opacity-70", on);
+  $("submitText").innerHTML = on ? '<span class="spinner inline-block align-middle"></span>' : "Buyurtma berish";
+}
+function showSuccess(on) {
+  $("success").classList.toggle("pointer-events-none", !on);
+  $("successBox").classList.toggle("opacity-0", !on);
+  $("successBox").classList.toggle("translate-y-10", !on);
+  showOverlay(on); openLayer = on ? "success" : null;
+}
+
+/* ================= Hodisalar ================= */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, [data-open]");
+  if (!t) return;
+  const d = t.dataset;
+
+  if (d.cat) return setCat(d.cat, !d.nos);
+  if (d.fav) { t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); return toggleFav(+d.fav); }
+  if (d.quick) {
+    const p = PRODUCTS.find(x => x.id === +d.quick);
+    const s = getPick(p);
+    return s.size ? addToCart(p.id, s.color, s.size) : openQV(p.id);
+  }
+  if (d.open) return openQV(+d.open);
+  if (d.color) { const [id, name] = d.color.split("|"); pick[id].color = name; return renderGrid(false); }
+  if (d.size) { const [id, z] = d.size.split("|"); pick[id].size = z; return renderGrid(false); }
+  if (d.add) {
+    const p = PRODUCTS.find(x => x.id === +d.add);
+    const s = getPick(p);
+    if (!s.size) { toast("Avval o'lchamni tanlang"); return openQV(p.id); }
+    return addToCart(p.id, s.color, s.size);
+  }
+  if (d.inc) return changeQty(d.inc, 1);
+  if (d.dec) return changeQty(d.dec, -1);
+  if (d.del) { cart = cart.filter(x => x.key !== d.del); saveCart(); return renderCart(); }
+
+  if (d.qvcolor) { qv.color = d.qvcolor; return renderQV(); }
+  if (d.qvsize) { qv.size = d.qvsize; return renderQV(); }
+  if (d.qvimg) { qv.img = +d.qvimg; return renderQV(); }
+  if (d.tab && qv) { qv.tab = d.tab; return renderQV(); }
+});
+
+$("qvMinus").onclick = () => { qv.qty = Math.max(1, qv.qty - 1); renderQV(); };
+$("qvPlus").onclick = () => { qv.qty = Math.min(99, qv.qty + 1); renderQV(); };
+$("qvAdd").onclick = () => {
+  pick[qv.id] = { color: qv.color, size: qv.size };
+  if (addToCart(qv.id, qv.color, qv.size, qv.qty)) { closeQV(); renderGrid(false); }
+};
+$("qvFav").onclick = () => { toggleFav(qv.id); renderQV(); };
+$("qvClose").onclick = () => closeQV();
+$("qv").addEventListener("click", (e) => { if (e.target.id === "qv") closeQV(); });
+
+$("cartOpen").onclick = openCart;
+$("cartClose").onclick = closeCart;
+$("savedBtn").onclick = () => {
+  if (!favs.length) return toast("Hali hech narsa saqlanmagan. Kartochkadagi ♥ ni bosing");
+  setCat("saved", true);
+};
+$("goShop").onclick = () => { closeCart(); $("catalog").scrollIntoView({ behavior: "smooth" }); };
+$("toCheckout").onclick = () => showStep("form");
+$("backToCart").onclick = () => showStep("cart");
+$("stepForm").addEventListener("submit", submitOrder);
+$("successClose").onclick = () => showSuccess(false);
+$("menuBtn").onclick = toggleMenu;
+
+$("overlay").onclick = () => {
+  if (openLayer === "cart") closeCart();
+  else if (openLayer === "qv") closeQV();
+  else if (openLayer === "success") showSuccess(false);
+};
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("overlay").click(); });
+
+$("sortSelect").onchange = (e) => { state.sort = e.target.value; renderGrid(true); };
+const onSearch = (e) => {
+  state.q = e.target.value.trim();
+  $("searchDesktop").value = $("searchMobile").value = e.target.value;
+  renderGrid(false);
+};
+$("searchDesktop").addEventListener("input", onSearch);
+$("searchMobile").addEventListener("input", onSearch);
+$("searchDesktop").addEventListener("focus", () => { if (scrollY < 200) $("catalog").scrollIntoView({ behavior: "smooth" }); });
+$("searchToggle").onclick = () => {
+  $("searchMobileWrap").classList.toggle("hidden");
+  $("searchMobile").focus();
+  updateHeader();
+};
+
+$("fPhone").addEventListener("focus", (e) => { if (!e.target.value) e.target.value = "+998 "; });
+$("fPhone").addEventListener("input", (e) => { e.target.value = formatPhone(e.target.value); setErr(e.target, false); });
+["fName", "fAddress"].forEach(id => $(id).addEventListener("input", (e) => setErr(e.target, false)));
+
+/* ================= Header va parallaks ================= */
+function updateHeader() {
+  const searchOpen = !$("searchMobileWrap").classList.contains("hidden");
+  $("hdr").classList.toggle("scrolled", scrollY > 30 || menuOpen || searchOpen);
+}
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = scrollY;
+    updateHeader();
+    if (!reduceMotion && y < 1200) {
+      $("bigWord").style.transform = `translateY(${y * 0.35}px)`;
+      $("heroImg").style.transform = `scale(${1 + y * 0.0002}) translateY(${y * 0.08}px)`;
+    }
+    if (!reduceMotion) {
+      const r = $("editImg").getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) $("editImg").style.transform = `translateY(${(r.top - innerHeight / 2) * -0.08 - 30}px)`;
+    }
+    ticking = false;
+  });
+}, { passive: true });
+
+/* ================= Ishga tushirish ================= */
+$("heroCount").textContent = PRODUCTS.length;
+renderCats();
+renderGrid(true);
+renderTiles();
+renderLookbook();
+renderCart();
+renderFavBadge();
+updateHeader();
+observe(document);
+</script>
+</body>
+</html>
