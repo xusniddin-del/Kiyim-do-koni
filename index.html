@@ -2,7 +2,11 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3A1F1C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <title>KIYIM. — Zamonaviy kiyim-kechak do'koni</title>
 <meta name="description" content="Zamonaviy kiyim-kechak, poyabzal va aksessuarlar. O'zbekiston bo'ylab yetkazib berish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,15 +56,15 @@
       <nav id="navCats" class="hidden lg:flex items-center gap-6 text-[14px]"></nav>
     </div>
     <a href="#top" class="text-[26px] font-extrabold tracking-[-0.04em]">KIYIM<span class="opacity-50">.</span></a>
-    <div class="flex items-center justify-end gap-1 sm:gap-2">
+    <div class="flex items-center justify-end gap-0.5 sm:gap-2">
       <label class="search hidden md:flex items-center gap-2 rounded-full px-4 h-10 w-52 xl:w-60 transition">
         <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="searchDesktop" type="text" placeholder="Qidirish..." class="bg-transparent outline-none text-sm w-full">
       </label>
-      <button id="searchToggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full" aria-label="Qidirish">
+      <button id="searchToggle" class="md:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full" aria-label="Qidirish">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <button id="savedBtn" class="relative w-10 h-10 flex items-center justify-center rounded-full" aria-label="Saqlanganlar">
+      <button id="savedBtn" class="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full" aria-label="Saqlanganlar">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
         <span id="savedBadge" class="hbadge hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-semibold items-center justify-center">0</span>
       </button>
@@ -95,7 +99,7 @@
         <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=200&q=80" alt="Shahar to'plami" onerror="imgErr(this)" class="w-12 h-12 rounded-full object-cover">
         <span class="text-[13px] font-semibold">Shahar to'plami</span>
       </button>
-      <h1 class="up d2 text-[52px] sm:text-[64px] lg:text-[64px] font-medium leading-[0.95] tracking-[-0.05em]">
+      <h1 class="up d2 text-[clamp(40px,12vw,64px)] font-medium leading-[0.95] tracking-[-0.05em]">
         <span id="heroCount">14</span> ta model.<br><span class="text-rose">O'z uslubing.</span>
       </h1>
       <p class="up d3 mt-6 text-cream/75 text-[15px] max-w-[260px]">Har kunga mo'ljallangan yangi kolleksiya — 2026</p>
@@ -111,7 +115,7 @@
 
     <!-- O'rta: rasm -->
     <div class="relative mx-auto w-full max-w-[420px]">
-      <div class="arch zoom-in relative h-[440px] sm:h-[540px] lg:h-[600px] overflow-hidden bg-[#4A2A26]">
+      <div class="arch zoom-in relative h-[min(118vw,440px)] sm:h-[540px] lg:h-[600px] overflow-hidden bg-[#4A2A26]">
         <img id="heroImg" src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=900&q=80"
              data-alt="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80"
              alt="Yangi kolleksiya" onerror="imgErr(this)" class="w-full h-full object-cover object-top will-change-transform">
@@ -130,7 +134,7 @@
     <!-- O'ng -->
     <div class="pb-10 lg:pb-28 lg:pl-6">
       <p class="up d2 text-[12px] tracking-[0.22em] uppercase text-cream/70 mb-4">Oddiydan biroz boshqacha</p>
-      <h2 class="up d3 text-[34px] sm:text-[40px] font-medium leading-[1.02] tracking-[-0.04em]">Yaxshi kiyim.<br>O'zing bo'lishga joy.</h2>
+      <h2 class="up d3 text-[clamp(30px,8.5vw,40px)] font-medium leading-[1.02] tracking-[-0.04em]">Yaxshi kiyim.<br>O'zing bo'lishga joy.</h2>
       <p class="up d4 mt-5 text-cream/75 text-[15px] max-w-sm">Erkin bichim, kuchli siluet va o'z uslubingiz uchun yetarli joy.</p>
       <div class="up d5 mt-8 flex flex-wrap items-center gap-5">
         <a href="#catalog" class="btn-shine inline-flex items-center gap-2 bg-rose text-brown h-12 px-7 rounded-full text-[14px] font-semibold hover:bg-white transition">
@@ -145,8 +149,8 @@
 
 <!-- Kolleksiya kartalari (hero ustiga chiqib turadi) -->
 <section class="relative" style="background:linear-gradient(#3A1F1C 50%, #F6F1EB 50%)">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-3 gap-3 sm:gap-4">
-    <button data-cat="men" class="reveal group relative text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex sm:grid sm:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar scroll-px-4">
+    <button data-cat="men" class="reveal group relative shrink-0 w-[84%] min-[480px]:w-[60%] sm:w-auto snap-start text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500">
       <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=300&q=80" alt="Erkaklar" onerror="imgErr(this)" class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover">
       <div class="pt-2 pr-8">
         <p class="text-[20px] font-semibold leading-tight tracking-[-0.03em]">Erkaklar<br>kolleksiyasi</p>
@@ -154,7 +158,7 @@
       </div>
       <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-brown text-cream flex items-center justify-center group-hover:rotate-90 transition duration-500">+</span>
     </button>
-    <button data-cat="women" class="reveal group relative text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500" style="transition-delay:.08s">
+    <button data-cat="women" class="reveal group relative shrink-0 w-[84%] min-[480px]:w-[60%] sm:w-auto snap-start text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500" style="transition-delay:.08s">
       <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80" alt="Ayollar" onerror="imgErr(this)" class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover">
       <div class="pt-2 pr-8">
         <p class="text-[20px] font-semibold leading-tight tracking-[-0.03em]">Ayollar<br>kolleksiyasi</p>
@@ -162,7 +166,7 @@
       </div>
       <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-brown text-cream flex items-center justify-center group-hover:rotate-90 transition duration-500">+</span>
     </button>
-    <button data-cat="accessories" class="reveal group relative text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500" style="transition-delay:.16s">
+    <button data-cat="accessories" class="reveal group relative shrink-0 w-[84%] min-[480px]:w-[60%] sm:w-auto snap-start text-left bg-cream rounded-[26px] p-3 flex gap-4 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(58,31,28,.45)] transition duration-500" style="transition-delay:.16s">
       <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=300&q=80" alt="Aksessuarlar" onerror="imgErr(this)" class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover">
       <div class="pt-2 pr-8">
         <p class="text-[20px] font-semibold leading-tight tracking-[-0.03em]">Aksessuarlar<br>to'plami</p>
@@ -175,7 +179,7 @@
 
 <!-- Yuguruvchi yozuv -->
 <section class="marquee-wrap bg-cream py-10 overflow-hidden">
-  <div class="marquee slow whitespace-nowrap text-[44px] sm:text-[64px] font-medium tracking-[-0.04em] text-brown/90">
+  <div class="marquee slow whitespace-nowrap text-[clamp(36px,11vw,64px)] font-medium tracking-[-0.04em] text-brown/90">
     <span class="px-6">Yangi kolleksiya 2026</span><span class="px-6 text-rose">✦</span><span class="px-6 outline-dark">Erkin bichim</span><span class="px-6 text-rose">✦</span><span class="px-6">Sifatli mato</span><span class="px-6 text-rose">✦</span><span class="px-6">Tez yetkazish</span><span class="px-6 text-rose">✦</span>
     <span class="px-6">Yangi kolleksiya 2026</span><span class="px-6 text-rose">✦</span><span class="px-6 outline-dark">Erkin bichim</span><span class="px-6 text-rose">✦</span><span class="px-6">Sifatli mato</span><span class="px-6 text-rose">✦</span><span class="px-6">Tez yetkazish</span><span class="px-6 text-rose">✦</span>
   </div>
@@ -189,9 +193,9 @@
         <p class="text-[12px] tracking-[0.22em] uppercase text-ink/60 mb-3">Siz sevadigan kiyimlar</p>
         <h2 class="text-[40px] sm:text-[56px] font-medium tracking-[-0.05em] leading-none">Har kunga yangi uslub.</h2>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="text-sm text-ink/60">Saralash:</span>
-        <select id="sortSelect" class="h-11 px-4 rounded-full border border-line bg-white text-sm outline-none focus:border-brown cursor-pointer">
+      <div class="flex items-center gap-2 w-full md:w-auto">
+        <span class="text-sm text-ink/60 shrink-0">Saralash:</span>
+        <select id="sortSelect" class="flex-1 md:flex-none min-w-0 h-11 px-4 rounded-full border border-line bg-white text-sm outline-none focus:border-brown cursor-pointer">
           <option value="default">Tavsiya etilgan</option>
           <option value="asc">Arzonidan qimmatiga</option>
           <option value="desc">Qimmatidan arzoniga</option>
@@ -202,7 +206,7 @@
     <div id="catChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"></div>
     <p id="resultInfo" class="text-sm text-ink/60 mb-5"></p>
 
-    <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 min-[400px]:gap-3 sm:gap-4"></div>
 
     <div id="emptyState" class="hidden text-center py-20">
       <p class="text-xl font-semibold">Hech narsa topilmadi</p>
@@ -217,7 +221,7 @@
     <div class="reveal relative rounded-[32px] overflow-hidden bg-[#D8D5D1] grid md:grid-cols-2 min-h-[460px]">
       <div class="relative z-10 p-8 sm:p-12 lg:p-16 flex flex-col justify-center">
         <p class="text-[12px] tracking-[0.22em] uppercase text-ink/60 mb-5">Ritmni o'zgartiring</p>
-        <h2 class="text-[44px] sm:text-[60px] font-medium tracking-[-0.05em] leading-[0.95]">Kamroq odatiy.<br>Ko'proq imkoniyat.</h2>
+        <h2 class="text-[clamp(36px,10vw,60px)] font-medium tracking-[-0.05em] leading-[0.95]">Kamroq odatiy.<br>Ko'proq imkoniyat.</h2>
         <p class="mt-6 text-ink/70 max-w-sm">Yangi shakllar, tanish qulaylik. Sizga erkinlik beradigan kiyimlar.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <button data-cat="women" class="btn-shine h-12 px-7 rounded-full bg-brown text-cream text-sm font-semibold hover:bg-ink transition">Ayollar kolleksiyasi</button>
@@ -274,7 +278,7 @@
       <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-rose/20 blur-2xl"></div>
       <div class="relative">
         <p class="text-[12px] tracking-[0.22em] uppercase text-cream/60 mb-4">Yangiliklardan xabardor bo'ling</p>
-        <h2 class="text-[34px] sm:text-[46px] font-medium tracking-[-0.04em] leading-[1.02]">Yangi kolleksiyalarni<br>birinchilardan bo'lib ko'ring.</h2>
+        <h2 class="text-[clamp(28px,7.5vw,46px)] font-medium tracking-[-0.04em] leading-[1.02]">Yangi kolleksiyalarni<br>birinchilardan bo'lib ko'ring.</h2>
       </div>
       <a href="https://t.me/kiyimdokoni2_bot" target="_blank" rel="noopener" class="btn-shine relative inline-flex items-center justify-center gap-2 h-14 px-8 rounded-full bg-rose text-brown font-semibold hover:bg-white transition shrink-0">
         Telegram botga o'tish
@@ -318,7 +322,7 @@
 
 <!-- ================= QUICK VIEW (Velora uslubi) ================= -->
 <div id="qv" class="fixed inset-0 z-50 flex items-end md:items-center justify-center md:p-6 pointer-events-none">
-  <div id="qvBox" class="modal-box relative bg-white w-full md:max-w-5xl rounded-t-[28px] md:rounded-[28px] max-h-[94vh] overflow-y-auto translate-y-10 opacity-0">
+  <div id="qvBox" class="modal-box relative bg-white w-full md:max-w-5xl rounded-t-[28px] md:rounded-[28px] max-h-dvh-94 overflow-y-auto overscroll-contain safe-b-modal translate-y-10 opacity-0">
     <button id="qvClose" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm hover:rotate-90 transition duration-300" aria-label="Yopish">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
@@ -355,23 +359,23 @@
 
         <div class="flex items-center gap-2 mt-6">
           <div class="flex items-center border border-line rounded-xl h-14">
-            <button id="qvMinus" class="w-11 h-full text-lg">−</button>
+            <button id="qvMinus" class="w-9 sm:w-11 h-full text-lg">−</button>
             <span id="qvQty" class="w-7 text-center font-semibold">1</span>
-            <button id="qvPlus" class="w-11 h-full text-lg">+</button>
+            <button id="qvPlus" class="w-9 sm:w-11 h-full text-lg">+</button>
           </div>
           <button id="qvAdd" class="btn-shine flex-1 h-14 rounded-xl bg-ink text-white font-semibold flex items-center justify-center gap-2 hover:bg-brown transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-            Savatchaga qo'shish
+            <svg class="hidden min-[380px]:block w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+            <span class="sm:hidden">Savatchaga</span><span class="hidden sm:inline">Savatchaga qo'shish</span>
           </button>
-          <button id="qvFav" class="w-14 h-14 rounded-xl border border-line flex items-center justify-center hover:border-ink transition" aria-label="Saqlash">
+          <button id="qvFav" class="w-12 h-14 sm:w-14 shrink-0 rounded-xl border border-line flex items-center justify-center hover:border-ink transition" aria-label="Saqlash">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
           </button>
         </div>
 
         <div class="grid grid-cols-3 gap-2 mt-5 text-[11px] text-ink/60">
-          <div class="flex items-center gap-2"><span class="text-base">🚚</span><span><b class="text-ink font-semibold block">Tez yetkazish</b>1–3 kunda</span></div>
-          <div class="flex items-center gap-2"><span class="text-base">↩︎</span><span><b class="text-ink font-semibold block">Oson qaytarish</b>14 kun ichida</span></div>
-          <div class="flex items-center gap-2"><span class="text-base">🔒</span><span><b class="text-ink font-semibold block">Xavfsiz to'lov</b>Click, Payme</span></div>
+          <div class="flex flex-col min-[400px]:flex-row items-start min-[400px]:items-center gap-1 min-[400px]:gap-2"><span class="text-base">🚚</span><span><b class="text-ink font-semibold block">Tez yetkazish</b>1–3 kunda</span></div>
+          <div class="flex flex-col min-[400px]:flex-row items-start min-[400px]:items-center gap-1 min-[400px]:gap-2"><span class="text-base">↩︎</span><span><b class="text-ink font-semibold block">Oson qaytarish</b>14 kun ichida</span></div>
+          <div class="flex flex-col min-[400px]:flex-row items-start min-[400px]:items-center gap-1 min-[400px]:gap-2"><span class="text-base">🔒</span><span><b class="text-ink font-semibold block">Xavfsiz to'lov</b>Click, Payme</span></div>
         </div>
 
         <div class="mt-7">
@@ -389,7 +393,7 @@
 </div>
 
 <!-- ================= SAVATCHA ================= -->
-<aside id="drawer" class="drawer fixed top-0 right-0 h-full w-full sm:w-[440px] bg-white z-50 translate-x-full flex flex-col">
+<aside id="drawer" class="drawer safe-t fixed top-0 right-0 h-dvh-full w-full sm:w-[440px] bg-white z-50 translate-x-full flex flex-col">
   <div class="flex items-center justify-between px-6 h-16 border-b border-line shrink-0">
     <div class="flex items-center gap-3">
       <button id="backToCart" class="hidden w-9 h-9 -ml-2 rounded-full hover:bg-sand items-center justify-center" aria-label="Orqaga">
@@ -408,14 +412,14 @@
   </div>
 
   <div id="stepCart" class="flex-1 flex flex-col min-h-0">
-    <div id="cartList" class="flex-1 overflow-y-auto px-6 divide-y divide-line"></div>
+    <div id="cartList" class="flex-1 overflow-y-auto overscroll-contain px-6 divide-y divide-line"></div>
     <div id="cartEmpty" class="hidden flex-1 flex-col items-center justify-center text-center px-6">
       <div class="w-20 h-20 rounded-full bg-sand flex items-center justify-center text-3xl mb-5">🛍</div>
       <p class="font-semibold text-lg">Savatchangiz bo'sh</p>
       <p class="text-sm text-ink/60 mt-1">Katalogdan o'zingizga yoqqan kiyimni tanlang</p>
       <button id="goShop" class="mt-6 h-12 px-7 rounded-full bg-brown text-cream text-sm font-semibold">Xarid qilish</button>
     </div>
-    <div id="cartFooter" class="border-t border-line p-6 shrink-0">
+    <div id="cartFooter" class="safe-b border-t border-line p-6 shrink-0">
       <div class="flex justify-between text-sm text-ink/60"><span>Mahsulotlar</span><span id="cartCount">0 dona</span></div>
       <div class="flex justify-between items-baseline mt-2"><span class="font-semibold">Jami</span><span id="cartTotal" class="text-2xl font-bold tracking-[-0.02em]">0 so'm</span></div>
       <button id="toCheckout" class="btn-shine mt-5 w-full h-14 rounded-xl bg-ink text-white font-semibold hover:bg-brown transition">Buyurtmani rasmiylashtirish</button>
@@ -453,7 +457,7 @@
       </div>
       <div id="formError" class="hidden text-sm text-red-600 bg-red-50 rounded-xl p-3"></div>
     </div>
-    <div class="border-t border-line p-6 shrink-0">
+    <div class="safe-b border-t border-line p-6 shrink-0">
       <div class="flex justify-between items-baseline"><span class="font-semibold">To'lov uchun</span><span id="formTotal" class="text-2xl font-bold tracking-[-0.02em]">0 so'm</span></div>
       <button id="submitBtn" type="submit" class="btn-shine mt-5 w-full h-14 rounded-xl bg-ink text-white font-semibold hover:bg-brown transition flex items-center justify-center gap-2">
         <span id="submitText">Buyurtma berish</span>
@@ -475,7 +479,7 @@
 </div>
 
 <!-- Toast -->
-<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-ink text-white text-sm px-5 py-3 rounded-full shadow-lg opacity-0 translate-y-3 pointer-events-none transition duration-300"></div>
+<div id="toast" class="toast-safe fixed left-1/2 -translate-x-1/2 z-[70] w-max max-w-[calc(100vw-2rem)] text-center bg-ink text-white text-sm px-5 py-3 rounded-2xl shadow-lg opacity-0 translate-y-3 pointer-events-none transition duration-300"></div>
 
 <script>
 /* =========================================================
@@ -648,8 +652,8 @@ function card(p, i, animate) {
   const s = getPick(p);
   const fav = favs.includes(p.id);
   return `
-  <article class="reveal ${animate ? "" : "in"} group bg-white rounded-[22px] p-2 border border-line hover:shadow-[0_24px_50px_-28px_rgba(58,31,28,.45)] transition-shadow duration-500" style="transition-delay:${animate ? (i % 4) * 70 : 0}ms">
-    <div class="card-img relative aspect-[3/4] rounded-[16px] overflow-hidden bg-sand cursor-pointer" data-open="${p.id}">
+  <article class="reveal ${animate ? "" : "in"} group min-w-0 bg-white rounded-[18px] sm:rounded-[22px] p-1.5 sm:p-2 border border-line hover:shadow-[0_24px_50px_-28px_rgba(58,31,28,.45)] transition-shadow duration-500" style="transition-delay:${animate ? (i % 4) * 70 : 0}ms">
+    <div class="card-img relative aspect-[3/4] rounded-[14px] sm:rounded-[16px] overflow-hidden bg-sand cursor-pointer" data-open="${p.id}">
       <img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy" onerror="imgErr(this)" class="absolute inset-0 w-full h-full object-cover">
       ${p.images[1] ? `<img src="${p.images[1]}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()" class="img2 absolute inset-0 w-full h-full object-cover">` : ""}
       ${p.badge ? `<span class="absolute top-3 left-3 bg-white/95 text-[11px] font-semibold px-2.5 py-1 rounded-full">${esc(p.badge)}</span>` : ""}
@@ -657,13 +661,11 @@ function card(p, i, animate) {
       <button data-fav="${p.id}" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 flex items-center justify-center hover:scale-110 transition" aria-label="Saqlash">${heartSvg(fav)}</button>
       <button data-quick="${p.id}" class="qa hidden md:block absolute bottom-3 left-3 right-3 h-10 rounded-full bg-white/95 backdrop-blur text-[13px] font-medium hover:bg-brown hover:text-cream transition">Tezkor qo'shish</button>
     </div>
-    <div class="px-1.5 sm:px-2 pt-3 pb-1.5">
-      <div class="flex items-start justify-between gap-2">
-        <h3 class="text-[14px] font-medium leading-snug cursor-pointer hover:underline underline-offset-2" data-open="${p.id}">${esc(p.name)}</h3>
-        <div class="text-right shrink-0">
-          <p class="text-[14px] font-semibold whitespace-nowrap">${money(p.price)}</p>
-          ${p.oldPrice ? `<p class="text-[11px] text-ink/40 line-through whitespace-nowrap">${money(p.oldPrice)}</p>` : ""}
-        </div>
+    <div class="px-1 sm:px-2 pt-3 pb-1">
+      <h3 class="text-[14px] font-medium leading-snug line-clamp-2 cursor-pointer hover:underline underline-offset-2" data-open="${p.id}">${esc(p.name)}</h3>
+      <div class="flex flex-wrap items-baseline gap-x-2 mt-1">
+        <p class="text-[15px] font-semibold whitespace-nowrap">${money(p.price)}</p>
+        ${p.oldPrice ? `<p class="text-[12px] text-ink/40 line-through whitespace-nowrap">${money(p.oldPrice)}</p>` : ""}
       </div>
       <p class="text-[12px] text-ink/50 mt-0.5">${esc(s.color)}</p>
       <div class="flex gap-1.5 mt-2.5">
@@ -672,9 +674,9 @@ function card(p, i, animate) {
       </div>
       <div class="flex flex-wrap gap-1.5 mt-3">
         ${p.sizes.map(z => `<button data-size="${p.id}|${esc(z)}"
-            class="min-w-[34px] h-8 px-2 rounded-lg text-[12px] border transition ${s.size === z ? "bg-brown text-cream border-brown" : "border-line hover:border-brown"}">${esc(z)}</button>`).join("")}
+            class="min-w-[32px] sm:min-w-[34px] h-8 px-1.5 sm:px-2 rounded-lg text-[12px] border transition ${s.size === z ? "bg-brown text-cream border-brown" : "border-line hover:border-brown"}">${esc(z)}</button>`).join("")}
       </div>
-      <button data-add="${p.id}" class="mt-3 w-full h-10 rounded-full bg-cream border border-line text-[13px] font-medium hover:bg-brown hover:text-cream hover:border-brown transition">Savatchaga qo'shish</button>
+      <button data-add="${p.id}" class="mt-3 w-full h-10 px-2 rounded-full bg-cream border border-line text-[13px] font-medium whitespace-nowrap hover:bg-brown hover:text-cream hover:border-brown transition"><span class="sm:hidden">+ Savatchaga</span><span class="hidden sm:inline">Savatchaga qo'shish</span></button>
     </div>
   </article>`;
 }
